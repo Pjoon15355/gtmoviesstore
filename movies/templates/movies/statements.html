@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container mt-4">
+  <h2>Checkout Feedback</h2>
+  <ul class="list-group mt-3">
+    {% for s in statements %}
+      <li class="list-group-item">
+        <strong>{{ s.name|default:"Anonymous" }}</strong> ({{ s.date|date:"M d, Y H:i" }})<br>
+        {{ s.comment }}
+      </li>
+    {% empty %}
+      <li class="list-group-item">No feedback yet.</li>
+    {% endfor %}
+  </ul>
+</div>
+{% endblock %}
